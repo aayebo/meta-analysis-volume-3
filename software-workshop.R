@@ -1,0 +1,6 @@
+d <- read.csv("bayesmeta-clinical.csv")
+stopifnot(all(d$se > 0), all(is.finite(d$y)))
+f <- bayesmeta::bayesmeta(y=d$y,sigma=d$se,labels=d$study,mu.prior.mean=0,mu.prior.sd=2,tau.prior=function(t) 2*dnorm(t,0,2)*(t>=0))
+print(f$summary)
+print(f$pposterior(mu=-3))
+print(sessionInfo())
